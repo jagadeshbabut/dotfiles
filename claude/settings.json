@@ -1,10 +1,25 @@
 {
+  "model": "sonnet",
   "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true
+    "gopls-lsp@claude-plugins-official": true,
+    "warp@claude-code-warp": true
   },
+  "extraKnownMarketplaces": {
+    "claude-code-warp": {
+      "source": {
+        "source": "github",
+        "repo": "warpdotdev/claude-code-warp"
+      }
+    }
+  },
+  "effortLevel": "medium",
   "mcpServers": {
     "fireflies": {
-      "command": "$HOME/.claude/scripts/fireflies-mcp.sh"
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "$HOME/.claude/scripts/fireflies-mcp.sh"
+      ]
     }
   }
 }

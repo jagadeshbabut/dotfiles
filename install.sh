@@ -228,6 +228,8 @@ CLAUDE_SETTINGS="$HOME/.claude/settings.json"
 if [[ -f "$CLAUDE_SETTINGS" && ! -L "$CLAUDE_SETTINGS" ]]; then
     cp "$CLAUDE_SETTINGS" "$BACKUP_DIR/claude-settings.json" 2>/dev/null && warn "Backed up $CLAUDE_SETTINGS"
 fi
+# Drop a stale symlink first, otherwise sed writes through it into the repo file
+[[ -L "$CLAUDE_SETTINGS" ]] && rm "$CLAUDE_SETTINGS"
 sed "s|\$HOME|$HOME|g" "$DOTFILES/claude/settings.json" > "$CLAUDE_SETTINGS"
 success "Written $CLAUDE_SETTINGS (hook path expanded)"
 
@@ -241,11 +243,9 @@ chmod +x "$HOME/.claude/statusline-command.sh"
 
 # Slash commands
 create_symlink "$DOTFILES/claude/commands/github-repo-audit.md" "$HOME/.claude/commands/github-repo-audit.md"
-create_symlink "$DOTFILES/claude/commands/incident-audit.md"    "$HOME/.claude/commands/incident-audit.md"
 create_symlink "$DOTFILES/claude/commands/setup-aws-laptop.md"  "$HOME/.claude/commands/setup-aws-laptop.md"
 
 # Scripts
-create_symlink "$DOTFILES/claude/scripts/incident_audit.py" "$HOME/.claude/scripts/incident_audit.py"
 create_symlink "$DOTFILES/claude/scripts/fireflies-mcp.sh"     "$HOME/.claude/scripts/fireflies-mcp.sh"
 chmod +x "$HOME/.claude/scripts/fireflies-mcp.sh"
 create_symlink "$DOTFILES/claude/scripts/fireflies-summary.py" "$HOME/.claude/scripts/fireflies-summary.py"

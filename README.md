@@ -99,8 +99,7 @@ assume prod-banking # switch to specific profile
 │   ├── RTK.md              # RTK token-killer docs (referenced by CLAUDE.md)
 │   ├── settings.json       # Claude Code settings + hook + permissions template
 │   ├── hooks/rtk-rewrite.sh # PreToolUse hook: rewrites Bash cmds through rtk
-│   ├── commands/           # Slash commands: /github-repo-audit, /incident-audit, /setup-aws-laptop
-│   └── scripts/incident_audit.py
+│   └── commands/           # Slash commands: /github-repo-audit, /setup-aws-laptop
 ├── mcp/
 │   ├── claude-code.json    # MCP server definitions (Atlassian, GitHub, k8s, Grafana, AWS, memory)
 │   └── .mcp-env.template   # API token template — copy to ~/.mcp-env
